@@ -1,0 +1,8 @@
+[project]
+name = "celestial-audit-devtools"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = ["geo-optimizer-skill==4.20.0"]

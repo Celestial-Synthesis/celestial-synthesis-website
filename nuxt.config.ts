@@ -7,20 +7,38 @@ export default defineNuxtConfig({
 			},
 			charset: "utf-8",
 			viewport: "width=device-width, initial-scale=1",
-			title: "Nuxt & Decap CMS boilerplate",
+			title: "Celestial Synthesis",
 		},
 	},
 	modules: ["@nuxt/content"],
+	routeRules: {
+		"/**": { headers: { "x-content-type-options": "nosniff" } },
+		"/": { prerender: true },
+		"/about": { prerender: true },
+		"/products": { prerender: true },
+		"/contact": { prerender: true },
+		"/guides.xml": { prerender: true },
+		"/llms-full.txt": { prerender: true },
+		"/ai/summary.json": { prerender: true },
+	},
+	nitro: {
+		compressPublicAssets: { gzip: true, brotli: true },
+	},
+	hooks: {
+		"build:manifest": (manifest) => {
+			// The module entry still loads normally. Keep SSR preload hints for visual assets.
+			for (const asset of Object.values(manifest)) {
+				if (asset.resourceType === "script") asset.preload = false;
+			}
+		},
+	},
 	content: {
 		markdown: {
-			// stop the markdownParser from turning headings into anchor tags
-			// Alternatively have a read on markdown render options via the Content module at https://content.nuxt.com/get-started/configuration#markdown
 			anchorLinks: false
 		}
 	},
 	runtimeConfig: {
 		public: {
-			// set your cloudinary env url (used to built responsive assets links)
 			cloudinaryEnvUrl: 'https://res.cloudinary.com/sailsnake-api-test',
 		}
 	},
@@ -40,8 +58,5 @@ export default defineNuxtConfig({
 				},
 			},
 		},
-	},
-	experimental: {
-		componentIslands: true,
 	},
 });

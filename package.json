@@ -3,20 +3,34 @@
   "private": true,
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev",
+    "dev": "nuxt dev --host 0.0.0.0",
     "generate": "nuxt generate",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "start": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "audit:performance": "node scripts/audit-lighthouse.mjs",
+    "audit:unlighthouse": "node scripts/audit-unlighthouse.mjs",
+    "audit:tools:setup": "npm ci --prefix tools/audits --ignore-scripts && uv sync --project tools/audits --locked --group dev",
+    "audit:geo": "node scripts/audit-geo.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "audit:seo:status": "node scripts/audit-seo.mjs status",
+    "audit:seo:stop": "node scripts/audit-seo.mjs down",
+    "audit:seo:crawl": "node scripts/crawl-seo.mjs"
   },
   "devDependencies": {
     "@nuxt/content": "^2.8.2",
+    "@playwright/test": "^1.58.2",
     "@types/node": "^18",
     "nuxt": "^3.7.1",
     "sass": "^1.62.1",
     "sass-loader": "^13.3.0",
     "webpack": "^5.84.0"
   },
-  "dependencies": {
-    "@nuxtjs/cloudinary": "^2.3.4"
-  }
+  "overrides": {
+    "@parcel/watcher": "2.5.6",
+    "@parcel/watcher-wasm": "2.5.6"
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }
