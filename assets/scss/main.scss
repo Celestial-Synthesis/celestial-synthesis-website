@@ -88,3 +88,38 @@ body * {
 }
 
 
+.page-guide {
+  width: min(100%, 86em);
+  margin-inline: auto;
+  padding: $spacing7 $spacing4;
+  line-height: 1.6;
+
+  article, section {
+    max-width: 66ch;
+    margin-inline: auto;
+    scroll-margin-top: 7rem;
+  }
+
+  section {
+    margin-top: $spacing5;
+  }
+
+  h2, h3 {
+    margin-top: 0;
+  }
+
+  .byline {
+    color: $grey;
+    font-size: $font-size8;
+
+    a {
+      text-decoration: underline;
+    }
+  }
+
+  .answer {
+    border-top: 1px solid $light-grey;
+    padding-top: $spacing3;
+    margin-top: $spacing3;
+  }
+}

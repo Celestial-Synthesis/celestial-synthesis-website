@@ -4,7 +4,8 @@
 			<p>© {{ new Date().getFullYear() }} Celestial Synthesis. All rights reserved.</p>
 			<nav aria-label="Footer">
 				<NuxtLink to="/about">About Us</NuxtLink>
-				<a href="http://flowr.celestialsynthesis.com/">FlowR</a>
+				<NuxtLink to="/products">Products</NuxtLink>
+				<a href="https://flowr.celestialsynthesis.com/">FlowR</a>
 				<NuxtLink to="/contact">Contact</NuxtLink>
 			</nav>
 		</div>
@@ -16,16 +17,6 @@
 		position: relative;
 		display: block;
 		margin: $spacing6 $spacing4 $spacing4;
-		opacity: 0;
-		animation: 5s ease 3s forwards appear;
-		@keyframes appear {
-			0% {
-				opacity: 0;
-			}
-			100% {
-				opacity: 1;
-			}
-		}
 		@include media(xsm) {
 			display: block;
 			height: auto;

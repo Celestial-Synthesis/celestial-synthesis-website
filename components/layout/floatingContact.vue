@@ -5,7 +5,6 @@
       :href="selectedWhatsappUrl"
       target="_blank"
       rel="noreferrer"
-      aria-label="Contact us on WhatsApp"
       :data-country-code="selectedCountryCode"
     >
       <span class="floating-contact__toggle-dot" aria-hidden="true"></span>
@@ -79,7 +78,7 @@ onMounted(async () => {
   padding: 0.95rem 1.25rem;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, #1e7f3e, #25ad59);
+  background: linear-gradient(135deg, #176531, #177440);
   color: $white;
   font-family: $font-accent;
   font-size: $font-size7;

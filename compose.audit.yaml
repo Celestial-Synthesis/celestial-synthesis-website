@@ -1,0 +1,36 @@
+name: celestial-audits
+services:
+  audit-db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${AUDIT_DB_ROOT_PASSWORD:?Run npm run audit:seo first}
+      MYSQL_DATABASE: seonaut
+      MYSQL_USER: seonaut
+      MYSQL_PASSWORD: ${AUDIT_DB_PASSWORD:?Run npm run audit:seo first}
+    volumes:
+      - audit-database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--protocol=tcp", "-h", "127.0.0.1", "--silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  seonaut:
+    command: ["/app/seonaut"]
+    image: ghcr.io/stjudewashere/seonaut@sha256:d18721b6c07f333694ebe241d06442827ad56e343d34103051a3e5028f1697d9
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:9003:9000"
+    depends_on:
+      audit-db:
+        condition: service_healthy
+    environment:
+      SEONAUT_SERVER_URL: http://localhost:9003
+      SEONAUT_DATABASE_SERVER: audit-db
+      SEONAUT_DATABASE_PASSWORD: ${AUDIT_DB_PASSWORD}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9000/signin"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  audit-database:

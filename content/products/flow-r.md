@@ -1,7 +1,7 @@
 ---
 title: FlowR
 description: Record and replay guided website workflows with clarity and control.
-externalUrl: "http://flowr.celestialsynthesis.com/"
+externalUrl: "https://flowr.celestialsynthesis.com/"
 content: |
   ## Value Proposition
 
@@ -41,8 +41,10 @@ content: |
 
   ## Get Started
 
-  [Open FlowR](http://flowr.celestialsynthesis.com/)
+  [Open FlowR](https://flowr.celestialsynthesis.com/)
 
   If you need a tailored demo for your team, contact us at [contact@celestialsynthesis.com](mailto:contact@celestialsynthesis.com).
 image: /images/products/flowr-illustration.webp
+imageWidth: 700
+imageHeight: 400
 ---

@@ -1,0 +1,5 @@
+# Celestial Synthesis
+
+AI crawler access is described in https://celestialsynthesis.com/robots.txt.
+The company reading index is available at https://celestialsynthesis.com/llms.txt.
+The machine-readable company and guide summary is available at https://celestialsynthesis.com/ai/summary.json.

@@ -1,0 +1,19 @@
+{
+  "name": "celestial-audit-devtools",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "@unlighthouse/cli": "0.19.1"
+  },
+  "overrides": {
+    "basic-ftp": "6.2.6",
+    "puppeteer": "25.17.0",
+    "@unlighthouse/core": {
+      "@puppeteer/browsers": "3.2.7",
+      "puppeteer-core": "25.17.0",
+      "lighthouse": "13.6.0"
+    }
+  }
+}

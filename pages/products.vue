@@ -5,11 +5,11 @@
 				<div class="hero-copy">
 					<p class="section-eyebrow">Products</p>
 					<h1>Software products designed to make operational work easier to understand and repeat.</h1>
-					<p class="lead">Explore the systems and tools Celestial Synthesis is building, starting with FlowR.</p>
+					<p class="lead">FlowR turns a browser task into a guided walkthrough for onboarding, support, and internal handoffs. Try the extension in either of 2 supported browsers, Chrome and Firefox.</p>
 					<NuxtLink class="btn btn-primary" to="/contact">Talk to the team</NuxtLink>
 				</div>
 				<div class="hero-visual">
-					<img src="/images/products/flowr-illustration.webp" width="1400" height="840" alt="Product illustration" />
+					<img src="/images/products/flowr-illustration.webp" width="700" height="400" fetchpriority="high" alt="FlowR product illustration" />
 				</div>
 			</div>
 		</section>
@@ -20,30 +20,32 @@
 					<header class="section-header section-header--compact">
 						<p class="section-eyebrow">Current Catalog</p>
 						<h2>Focused tools, presented clearly.</h2>
+						<p>FlowR helps teams document browser workflows for training and onboarding. Record a task once and replay it as a guided walkthrough, then repair steps as the interface changes.</p>
 					</header>
 					<div class="catalog-visual">
-						<img src="/images/header/about-us-illustration.webp" width="1200" height="760" alt="Product systems illustration" />
+						<img src="/images/header/about-us-illustration.webp" width="700" height="400" loading="lazy" alt="Product systems illustration" />
 					</div>
 				</div>
 				<div class="cards-grid">
 				<article class="product-card" v-for="product in productsList" :key="product._path">
 					<component
-						:is="product.externalUrl ? 'a' : 'NuxtLink'"
-						:href="product.externalUrl || undefined"
-						:to="product.externalUrl ? undefined : '/product/' + returnSlug(product.title)"
+						:is="product.externalUrl ? 'a' : 'div'"
+						:href="product.externalUrl"
 					>
-						<img :src="product.image" :alt="product.title" />
+						<img v-if="product.image" :src="product.image" :alt="product.title" :width="product.imageWidth" :height="product.imageHeight" loading="lazy" />
 						<div class="card-copy">
 							<p class="card-kicker">Product</p>
 							<h3>{{ product.title }}</h3>
 							<p>{{ product.description }}</p>
-							<span class="text-link">View Details</span>
+							<span v-if="product.externalUrl" class="text-link">View Details</span>
 						</div>
 					</component>
 				</article>
 				</div>
 			</div>
 		</section>
+
+		<LayoutPageGuide path="/products" />
 
 		<section class="products-cta band-blue">
 			<div class="section-inner products-cta-inner">
@@ -56,19 +58,29 @@
 </template>
 
 <script setup>
-const { data: productsList } = reactive(await useAsyncData("products", () =>
-	queryContent("/products/").find())
-);
-
-function returnSlug(s) {
-	const slug = s.replace(/([a-z])([A-Z])/g, "$1-$2").replace(/[\s_]+/g, "-").toLowerCase();
-	return slug;
+function productUrl(value) {
+	if (!value) return undefined;
+	try {
+		const url = new URL(value);
+		if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+	} catch {
+		// Entries without a valid destination still appear in the catalog.
+	}
+	return undefined;
 }
 
-useSeoMeta({
-	title: "Products | Celestial Synthesis",
-	description: "Discover software products by Celestial Synthesis, including FlowR.",
+const { data: productsList } = await useAsyncData("products", async () => {
+	const products = await queryContent("/products/")
+		.only(["_path", "title", "description", "externalUrl", "image", "imageWidth", "imageHeight"])
+		.find();
+	return products.map((product) => ({ ...product, externalUrl: productUrl(product.externalUrl) }));
 });
+
+setSeoHead("/products", {
+	metaTitle: "Celestial Synthesis | Products",
+	metaDescription: "Explore FlowR by Celestial Synthesis. Record browser workflows and replay them as guided walkthroughs for training, onboarding, and handoffs.",
+	metaImage: "/images/products/flowr-illustration.webp",
+}, "CollectionPage");
 </script>
 
 <style lang="scss" scoped>

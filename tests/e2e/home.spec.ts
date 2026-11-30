@@ -44,6 +44,7 @@ test.describe("home page", () => {
     await expect(
       page.getByRole("heading", {
         name: "Celestial Synthesis",
+        level: 1,
       }),
     ).toBeVisible();
     await expect(page.locator(".hero-copy .lead .lead-line")).toHaveCount(2);
@@ -122,7 +123,7 @@ test.describe("home page", () => {
     await page.goto("/");
 
     const contactLink = page.getByRole("link", {
-      name: "Contact us on WhatsApp",
+      name: /^WhatsApp us/,
     });
     await expect(contactLink).toBeVisible();
     await expect(contactLink).toHaveAttribute(
@@ -145,7 +146,7 @@ test.describe("home page", () => {
     await page.goto("/");
 
     const contactLink = page.getByRole("link", {
-      name: "Contact us on WhatsApp",
+      name: /^WhatsApp us/,
     });
     await expect(contactLink).toBeVisible();
     await expect(contactLink).toHaveAttribute(
@@ -201,6 +202,7 @@ test.describe("home page", () => {
     await expect(
       page.getByRole("heading", {
         name: "Celestial Synthesis",
+        level: 1,
       }),
     ).toBeVisible();
 

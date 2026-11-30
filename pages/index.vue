@@ -1,11 +1,24 @@
 <template>
   <main id="main" class="home">
     <section ref="heroSection" class="hero hero-surface">
+      <picture class="hero-background">
+        <source
+          :media="mobileHeroMedia"
+          :srcset="mobileHero"
+        />
+        <img
+          :src="desktopHero"
+          width="1536"
+          height="1024"
+          alt=""
+          fetchpriority="high"
+        />
+      </picture>
       <div class="section-inner hero-inner">
         <div ref="heroCopy" class="hero-copy">
           <h1 ref="heroTitle" :style="heroTitleStyle">Celestial Synthesis</h1>
           <p class="lead" :style="heroLeadStyle">
-            <span class="lead-line">Where boundless imagination</span>
+            <span class="lead-line">Where boundless imagination </span>
             <span class="lead-line">becomes precise solutions.</span>
           </p>
         </div>
@@ -21,9 +34,9 @@
             daily.
           </h2>
           <p>
-            Paid traffic only matters if visitors quickly understand whether you
-            can solve their problem. We make that path clear, practical, and
-            grounded in real delivery experience.
+            Celestial Synthesis helps teams turn website visits into enquiries,
+            streamline manual work, and launch new software. We work on 3 kinds
+            of projects, from business websites and internal tools to SaaS products.
           </p>
         </header>
         <div class="pathway-grid">
@@ -31,10 +44,10 @@
             <p class="pathway-kicker">Business Websites</p>
             <h3>
               <span class="pathway-title-line"
-                >Landing pages and company websites</span
+                >Landing pages and company websites </span
               >
               <span class="pathway-title-line"
-                >that explain your value clearly</span
+                >that explain your value clearly </span
               >
               <span class="pathway-title-line">and convert better.</span>
             </h3>
@@ -46,8 +59,11 @@
             <div class="pathway-media">
               <img
                 src="/images/header/website-illustration.webp"
-                width="1200"
-                height="760"
+                srcset="/images/header/website-illustration-560.webp 560w, /images/header/website-illustration.webp 700w"
+                sizes="(max-width: 700px) calc(100vw - 6rem), 600px"
+                width="700"
+                height="400"
+                loading="lazy"
                 alt="Website and product planning illustration"
               />
             </div>
@@ -59,9 +75,9 @@
             <p class="pathway-kicker">Business Systems And SaaS</p>
             <h3>
               <span class="pathway-title-line"
-                >Internal tools, workflow systems,</span
+                >Internal tools, workflow systems, </span
               >
-              <span class="pathway-title-line">customer platforms, and</span>
+              <span class="pathway-title-line">customer platforms, and </span>
               <span class="pathway-title-line">full SaaS products.</span>
             </h3>
             <p>
@@ -72,8 +88,11 @@
             <div class="pathway-media">
               <img
                 src="/images/header/business-system-illustration.webp"
-                width="1400"
-                height="840"
+                srcset="/images/header/business-system-illustration-560.webp 560w, /images/header/business-system-illustration.webp 700w"
+                sizes="(max-width: 700px) calc(100vw - 6rem), 600px"
+                width="700"
+                height="400"
+                loading="lazy"
                 alt="Business systems and SaaS illustration"
               />
             </div>
@@ -96,7 +115,7 @@
         <div class="audience-notes">
           <article class="audience-note">
             <p class="audience-item__kicker">Visibility</p>
-            <h4>Website traffic is not becoming real enquiries.</h4>
+            <h3>Website traffic is not becoming real enquiries.</h3>
             <p>
               Better positioning, structure, and calls to action can turn more
               interest into conversation.
@@ -104,7 +123,7 @@
           </article>
           <article class="audience-note">
             <p class="audience-item__kicker">Operations</p>
-            <h4>Too much important work is still being handled manually.</h4>
+            <h3>Too much important work is still being handled manually.</h3>
             <p>
               Internal tools and workflow systems can remove repeated work and
               improve day-to-day visibility.
@@ -112,9 +131,9 @@
           </article>
           <article class="audience-note">
             <p class="audience-item__kicker">New Product</p>
-            <h4>
+            <h3>
               You need a capable team to shape and build the first version.
-            </h4>
+            </h3>
             <p>
               We help define what to build first so the product starts with a
               cleaner scope and better technical decisions.
@@ -300,7 +319,7 @@
           <div class="hero-actions hero-actions--dark">
             <a
               class="btn btn-primary"
-              href="http://flowr.celestialsynthesis.com/"
+              href="https://flowr.celestialsynthesis.com/"
               >Learn More About FlowR</a
             >
             <NuxtLink class="btn btn-secondary" to="/contact"
@@ -311,13 +330,16 @@
         <div class="spotlight-media">
           <img
             src="/images/products/flowr-illustration.webp"
-            width="1400"
-            height="840"
+            width="700"
+            height="400"
+            loading="lazy"
             alt="FlowR product visual"
           />
         </div>
       </div>
     </section>
+
+    <LayoutPageGuide path="/" />
 
     <section class="closing-cta band-accent">
       <div class="section-inner closing-inner">
@@ -340,6 +362,17 @@
 </template>
 
 <script setup>
+const mobileHeroMedia = "(max-width: 600px) and (max-aspect-ratio: 2/3)";
+const mobileHero = "/images/header/celestial-synthesis-hero-mobile.webp";
+const desktopHero = "/images/header/celestial-synthesis-hero.webp";
+
+useHead({
+  link: [
+    { rel: "preload", as: "image", href: mobileHero, media: mobileHeroMedia, fetchpriority: "high" },
+    { rel: "preload", as: "image", href: desktopHero, media: `not all and ${mobileHeroMedia}`, fetchpriority: "high" },
+  ],
+});
+
 const heroSection = ref(null);
 const heroCopy = ref(null);
 const heroTitle = ref(null);
@@ -349,10 +382,6 @@ const heroTitleBottomGap = ref(0);
 
 function easeOutCubic(value) {
   return 1 - Math.pow(1 - value, 3);
-}
-
-function smoothStep(value) {
-  return value * value * (3 - 2 * value);
 }
 
 function updateHeroMetrics() {
@@ -380,6 +409,8 @@ function updateHeroScrollProgress() {
     return;
   }
 
+  if (!heroViewportHeight.value) updateHeroMetrics();
+
   const rect = heroSection.value.getBoundingClientRect();
   const heroHeight = Math.max(rect.height, window.innerHeight);
   const travelled = Math.min(Math.max(-rect.top, 0), heroHeight);
@@ -387,8 +418,7 @@ function updateHeroScrollProgress() {
 }
 
 onMounted(() => {
-  updateHeroMetrics();
-  updateHeroScrollProgress();
+  if (window.scrollY) updateHeroScrollProgress();
   window.addEventListener("scroll", updateHeroScrollProgress, {
     passive: true,
   });
@@ -403,6 +433,7 @@ onBeforeUnmount(() => {
 });
 
 const heroTitleStyle = computed(() => {
+  if (!heroScrollProgress.value) return undefined;
   const progress = Math.min(heroScrollProgress.value / 0.72, 1);
   const titleTravel = Math.min(
     heroTitleBottomGap.value,
@@ -416,6 +447,7 @@ const heroTitleStyle = computed(() => {
 });
 
 const heroLeadStyle = computed(() => {
+  if (!heroScrollProgress.value) return undefined;
   const progress = easeOutCubic(heroScrollProgress.value);
   const leadFade = Math.min(progress * 6, 1);
   return {
@@ -424,22 +456,16 @@ const heroLeadStyle = computed(() => {
   };
 });
 
-const fallbackHomeSeo = {
-  metaImage: "/images/logos/celestial-synthesis-placeholder.svg",
-  metaDescription:
-    "Celestial Synthesis builds reliable software products and solutions, including FlowR.",
-  metaTitle: "Celestial Synthesis | Software Company",
-  keywords:
-    "celestial synthesis, software company, flowr, workflow software, product engineering",
-};
-
 const { data: homeSeo } = await useAsyncData("home-seo", async () => {
   const homeEntry = await queryContent("/pages/home").findOne();
 
   return homeEntry?.SEOmetaData ?? null;
 });
 
-setSeoHead(homeSeo.value ?? fallbackHomeSeo);
+setSeoHead("/", {
+  metaTitle: "Celestial Synthesis | Software Company",
+  ...homeSeo.value,
+});
 </script>
 
 <style lang="scss" scoped>
@@ -448,7 +474,6 @@ setSeoHead(homeSeo.value ?? fallbackHomeSeo);
   margin-inline: calc(50% - 50vw);
   width: auto;
   padding: 0;
-  @include fade-in;
 
   .section-inner {
     max-width: 86em;
@@ -499,11 +524,29 @@ setSeoHead(homeSeo.value ?? fallbackHomeSeo);
   }
 
   .hero-surface {
+    position: relative;
     overflow: hidden;
-    background:
-      linear-gradient(rgba(13, 21, 33, 0.5), rgba(13, 21, 33, 0.5)),
-      #dfeaf5 url("/images/header/celestial-synthesis-hero.webp") center
-        center / cover no-repeat;
+    background: #334156;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 21, 33, 0.5);
+      pointer-events: none;
+    }
+  }
+
+  .hero-background {
+    position: absolute;
+    inset: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   .band-light {
@@ -539,6 +582,8 @@ setSeoHead(homeSeo.value ?? fallbackHomeSeo);
   }
 
   .hero-inner {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -554,7 +599,6 @@ setSeoHead(homeSeo.value ?? fallbackHomeSeo);
   .hero-copy {
     max-width: 52em;
     padding-block: $spacing7;
-    will-change: transform, opacity;
     display: grid;
     justify-items: center;
 
@@ -576,7 +620,6 @@ setSeoHead(homeSeo.value ?? fallbackHomeSeo);
       color: $white;
       letter-spacing: -0.03em;
       text-shadow: 0 0.12em 0.38em rgba(13, 21, 33, 0.22);
-      will-change: transform, opacity;
       transform-origin: center top;
 
       &::before {
@@ -592,7 +635,6 @@ setSeoHead(homeSeo.value ?? fallbackHomeSeo);
     max-width: 38ch;
     color: rgba(255, 255, 255, 0.92);
     text-shadow: 0 0.08em 0.3em rgba(13, 21, 33, 0.18);
-    will-change: transform, opacity;
     transform-origin: center top;
   }
 
@@ -682,7 +724,8 @@ setSeoHead(homeSeo.value ?? fallbackHomeSeo);
     border: 1px solid rgba(42, 77, 111, 0.08);
     box-shadow: 0 1em 2em rgba(30, 43, 61, 0.04);
 
-    h4 {
+    h3 {
+      font-family: $font-main;
       font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
       line-height: 1.15;
       margin-bottom: $spacing2;

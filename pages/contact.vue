@@ -6,7 +6,7 @@
 					<div class="copy">
 						<p class="section-eyebrow">Contact</p>
 						<h1>Talk to us about FlowR or your next software move.</h1>
-						<p class="lead">We keep early conversations approachable, practical, and useful, whether you are exploring FlowR or looking for the right solution for your business.</p>
+						<p class="lead">Email us or reach one of our 2 WhatsApp lines to discuss a website, an internal tool, a product walkthrough, or a partnership.</p>
 						<p class="contact-line">
 							Email us at
 							<a class="contact-email" href="mailto:contact@celestialsynthesis.com">contact@celestialsynthesis.com</a>
@@ -16,13 +16,13 @@
 							<a href="https://wa.me/60166823630?text=Hi%20Celestial%20Synthesis,%20I%20would%20like%20to%20ask%20about%20an%20IT%20or%20software%20solution." target="_blank" rel="noreferrer">WhatsApp MY: +60 1668 23630</a>
 						</div>
 						<div class="actions">
-							<a class="btn btn-primary" href="http://flowr.celestialsynthesis.com/">Explore FlowR</a>
+							<a class="btn btn-primary" href="https://flowr.celestialsynthesis.com/">Explore FlowR</a>
 							<NuxtLink class="btn btn-secondary" to="/about">About Celestial Synthesis</NuxtLink>
 						</div>
 					</div>
 					<div class="art">
 						<div class="hero-visual">
-							<img src="/images/header/contact-us-illustration.webp" width="1200" height="760" alt="Contact and collaboration visual" />
+							<img src="/images/header/contact-us-illustration.webp" width="700" height="400" fetchpriority="high" alt="Contact and collaboration visual" />
 						</div>
 					</div>
 				</div>
@@ -42,7 +42,7 @@
 					<div>
 						<h3>FlowR</h3>
 						<p>See how FlowR helps people explain websites, internal tools, and new features with clearer guidance and less repeated effort.</p>
-						<a class="text-link" href="http://flowr.celestialsynthesis.com/">Open FlowR Page</a>
+						<a class="text-link" href="https://flowr.celestialsynthesis.com/">Open FlowR Page</a>
 					</div>
 					</article>
 					<article class="contact-link-row">
@@ -57,6 +57,8 @@
 			</div>
 		</section>
 
+		<LayoutPageGuide path="/contact" />
+
 		<section class="contact-cta band-blue">
 			<div class="section-inner contact-cta-inner">
 				<p class="section-eyebrow">Need A Direct Answer?</p>
@@ -68,10 +70,11 @@
 </template>
 
 <script setup>
-useSeoMeta({
-	title: "Contact | Celestial Synthesis",
-	description: "Get in touch with Celestial Synthesis about FlowR, software ideas, or practical digital solutions for your business.",
-});
+setSeoHead("/contact", {
+	metaTitle: "Celestial Synthesis | Contact",
+	metaDescription: "Email Celestial Synthesis or reach our Singapore or Malaysia WhatsApp line to discuss a software project, a FlowR demo, or a partnership.",
+	metaImage: "/images/header/contact-us-illustration.webp",
+}, "ContactPage");
 </script>
 
 <style lang="scss" scoped>

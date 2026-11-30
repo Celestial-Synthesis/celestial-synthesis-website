@@ -17,7 +17,7 @@ content: |
 
   FlowR helps teams capture browser workflows and replay them through clear, guided walkthroughs.
 
-  [View FlowR](http://flowr.celestialsynthesis.com/)
+  [View FlowR](https://flowr.celestialsynthesis.com/)
   [Browse all products](/products)
 
   ## Contact
@@ -27,8 +27,8 @@ content: |
   Email us at [contact@celestialsynthesis.com](mailto:contact@celestialsynthesis.com)
   or visit our [Contact page](/contact).
 SEOmetaData:
-  metaImage: /images/logos/celestial-synthesis-placeholder.svg
-  metaDescription: Celestial Synthesis builds reliable software products and solutions, including FlowR.
+  metaImage: /images/header/celestial-synthesis-hero.webp
+  metaDescription: Celestial Synthesis builds business websites, internal tools, and SaaS products. Explore FlowR or talk with our team about your software project.
   metaTitle: Celestial Synthesis | Software Company
   keywords: celestial synthesis, software company, flowr, workflow software, product engineering
 ---

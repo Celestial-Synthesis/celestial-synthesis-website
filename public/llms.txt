@@ -1,27 +1,22 @@
 # Celestial Synthesis
 
-> Celestial Synthesis is a software company website for teams evaluating the company, its product FlowR, and ways to get in touch.
+> Celestial Synthesis builds business websites, internal tools, and SaaS products. It also develops FlowR, a local-first tool for recording and replaying guided browser workflows.
 
-Celestial Synthesis builds reliable, scalable software products and solutions. The main product highlighted on this site is FlowR, a local-first tool for recording and replaying guided browser workflows.
-
-Important notes:
-
-- The primary public company information is on the main website pages listed below.
-- FlowR is linked from this site but is hosted separately at `flowr.celestialsynthesis.com`.
-- Contact for sales, demos, and partnerships: contact@celestialsynthesis.com.
+Contact for software projects, demos, and partnerships: contact@celestialsynthesis.com.
 
 ## Main Pages
 
-- [Home](https://celestialsynthesis.com/): Overview of the company, featured product, and primary calls to action.
-- [About](https://celestialsynthesis.com/about): Background on the company and its software philosophy.
-- [Products](https://celestialsynthesis.com/products): Product overview and links to publicly available offerings.
-- [Contact](https://celestialsynthesis.com/contact): Contact details for collaboration, demos, and business inquiries.
+- [Home](https://celestialsynthesis.com/): Business websites, workflow and SaaS development, and AI integration services.
+- [About](https://celestialsynthesis.com/about): The team's background, product engineering experience, and approach to scoping software projects.
+- [Products](https://celestialsynthesis.com/products): FlowR overview and link to the standalone product site.
+- [Contact](https://celestialsynthesis.com/contact): Email and Singapore and Malaysia WhatsApp numbers for business inquiries.
 
 ## Products
 
-- [FlowR](http://flowr.celestialsynthesis.com/): Record and replay guided browser workflows with step repair, sharing, and export support.
+- [FlowR](https://flowr.celestialsynthesis.com/): Record and replay guided browser workflows with step repair, sharing, and export support.
 
 ## Optional
 
 - [Sitemap](https://celestialsynthesis.com/sitemap.xml): Machine-readable list of indexable pages on the main website.
 - [Robots](https://celestialsynthesis.com/robots.txt): Crawl guidance for automated agents.
+- [Full reading index](https://celestialsynthesis.com/llms-full.txt): Published guides, steps, and frequently asked questions.

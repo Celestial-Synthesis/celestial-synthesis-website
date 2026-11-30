@@ -19,7 +19,7 @@
 					<NuxtLink to="/" class="menu-item item--home" prefetch>
 						<span>Home</span>
 					</NuxtLink>
-					<a href="http://flowr.celestialsynthesis.com/" class="menu-item">
+					<a href="https://flowr.celestialsynthesis.com/" class="menu-item">
 						<span>FlowR</span>
 					</a>
 					<NuxtLink to="/about" class="menu-item" prefetch>

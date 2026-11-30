@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const flowrUrl = "http://flowr.celestialsynthesis.com/";
+const flowrUrl = "https://flowr.celestialsynthesis.com/";
 
 test.describe("FlowR external destination", () => {
   test("points public FlowR links to the external FlowR site", async ({
@@ -10,9 +10,6 @@ test.describe("FlowR external destination", () => {
 
     await expect(
       page.getByRole("link", { name: "FlowR" }).first(),
-    ).toHaveAttribute("href", flowrUrl);
-    await expect(
-      page.getByRole("link", { name: "Explore FlowR" }).first(),
     ).toHaveAttribute("href", flowrUrl);
     await expect(
       page.getByRole("link", { name: "Learn More About FlowR" }),

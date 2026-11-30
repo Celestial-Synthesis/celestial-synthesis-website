@@ -3,7 +3,7 @@ local_backend: true
 
 backend:
   name: git-gateway
-  branch: master
+  branch: main
 
 media_folder: "public/upload"
 public_folder: "/upload"
@@ -42,5 +42,6 @@ collections:
       - { name: "title", label: "Title", widget: "string" }
       - { name: "description", label: "Short Description", widget: "string" }
       - { name: "image", label: "Feature image", widget: "image", required: false }
+      - { name: "externalUrl", label: "Product website URL", widget: "string", required: false, pattern: ['^(https?://[^\s]+)?$', "Enter a full HTTP or HTTPS URL"] }
       - { name: "content", label: "Content", widget: "markdown" }
       - *seo

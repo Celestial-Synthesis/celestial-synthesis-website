@@ -2,7 +2,9 @@
   <div id="header__logo" class="company-logo">
     <NuxtLink to="/" aria-label="Celestial Synthesis home">
       <img
-        src="/images/logos/celestial-synthesis.webp"
+        src="/images/logos/celestial-synthesis-mark.webp"
+        width="192"
+        height="192"
         alt="Celestial Synthesis logo"
       />
       <span>Celestial Synthesis</span>

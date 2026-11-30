@@ -9,7 +9,15 @@
     "test:e2e:ui": "playwright test --ui",
     "preview": "nuxt preview",
     "start": "node .output/server/index.mjs",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "audit:performance": "node scripts/audit-lighthouse.mjs",
+    "audit:unlighthouse": "node scripts/audit-unlighthouse.mjs",
+    "audit:tools:setup": "npm ci --prefix tools/audits --ignore-scripts && uv sync --project tools/audits --locked --group dev",
+    "audit:geo": "node scripts/audit-geo.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "audit:seo:status": "node scripts/audit-seo.mjs status",
+    "audit:seo:stop": "node scripts/audit-seo.mjs down",
+    "audit:seo:crawl": "node scripts/crawl-seo.mjs"
   },
   "devDependencies": {
     "@nuxt/content": "^2.8.2",

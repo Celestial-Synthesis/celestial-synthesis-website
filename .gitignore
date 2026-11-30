@@ -10,3 +10,7 @@ dist
 todo.txt
 playwright-report
 test-results
+.audit-output/
+.env.audit
+tools/audits/.venv/
+__pycache__/

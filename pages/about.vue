@@ -7,11 +7,11 @@
 						<p class="section-eyebrow">About Celestial Synthesis</p>
 						<h1>Thoughtful software for real business needs.</h1>
 						<p class="lead">
-							Celestial Synthesis is built by engineers with more than a decade of software experience and a track record of contributing to products used by millions. We build our own products and help businesses create digital solutions that make work clearer, faster, and easier to manage.
+							Celestial Synthesis is built by engineers with more than 10 years of software experience and a track record of contributing to products used by millions. We build our own products and help businesses create digital solutions that make work clearer, faster, and easier to manage.
 						</p>
 					</div>
 					<div class="art">
-						<img src="/images/header/about-us-illustration.webp" width="1200" height="760" alt="Celestial Synthesis studio visual" />
+						<img src="/images/header/about-us-illustration.webp" width="700" height="400" fetchpriority="high" alt="Celestial Synthesis studio visual" />
 					</div>
 				</div>
 				<div class="about-points" aria-label="About highlights">
@@ -117,12 +117,14 @@
 			</div>
 		</section>
 
+		<LayoutPageGuide path="/about" />
+
 		<section class="about-cta band-blue">
 			<div class="section-inner about-cta-inner">
 				<p class="section-eyebrow">Want To See How We Build?</p>
 				<h2>Explore FlowR or talk to our team.</h2>
 				<div class="actions">
-					<a class="btn btn-primary" href="http://flowr.celestialsynthesis.com/">Explore FlowR</a>
+					<a class="btn btn-primary" href="https://flowr.celestialsynthesis.com/">Explore FlowR</a>
 					<NuxtLink class="btn btn-secondary" to="/contact">Talk to the team</NuxtLink>
 				</div>
 			</div>
@@ -131,10 +133,11 @@
 </template>
 
 <script setup>
-useSeoMeta({
-	title: "About Us | Celestial Synthesis",
-	description: "Learn about Celestial Synthesis, our product-building experience, and how we create practical software for real business needs.",
-});
+setSeoHead("/about", {
+	metaTitle: "Celestial Synthesis | About Us",
+	metaDescription: "Meet Celestial Synthesis and learn how our team designs and builds business websites, internal tools, and SaaS products.",
+	metaImage: "/images/header/about-us-illustration.webp",
+}, "AboutPage");
 </script>
 
 <style lang="scss" scoped>

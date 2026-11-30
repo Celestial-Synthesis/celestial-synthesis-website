@@ -11,6 +11,27 @@ export default defineNuxtConfig({
 		},
 	},
 	modules: ["@nuxt/content"],
+	routeRules: {
+		"/**": { headers: { "x-content-type-options": "nosniff" } },
+		"/": { prerender: true },
+		"/about": { prerender: true },
+		"/products": { prerender: true },
+		"/contact": { prerender: true },
+		"/guides.xml": { prerender: true },
+		"/llms-full.txt": { prerender: true },
+		"/ai/summary.json": { prerender: true },
+	},
+	nitro: {
+		compressPublicAssets: { gzip: true, brotli: true },
+	},
+	hooks: {
+		"build:manifest": (manifest) => {
+			// The module entry still loads normally. Keep SSR preload hints for visual assets.
+			for (const asset of Object.values(manifest)) {
+				if (asset.resourceType === "script") asset.preload = false;
+			}
+		},
+	},
 	content: {
 		markdown: {
 			anchorLinks: false
