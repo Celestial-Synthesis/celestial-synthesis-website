@@ -105,16 +105,18 @@ test("updates the canonical URL after client navigation", async ({ page }) => {
 
 test("opens the mobile menu when clicked while Vue is still loading", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  const response = await page.request.get("/");
+  const entry = (await response.text()).match(/data-nuxt-entry="([^"]+)"/)?.[1];
+  test.skip(!entry, "Production bootstrap required");
   let resumeEntry: () => void = () => {};
   const entryReady = new Promise<void>((resolve) => { resumeEntry = resolve; });
-  await page.route("**/_nuxt/entry.*.js", async (route) => {
+  await page.route((url) => url.pathname === entry, async (route) => {
     await entryReady;
     await route.continue();
   });
 
   try {
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    test.skip(!await page.locator("script[data-nuxt-entry]").count(), "Production bootstrap required");
     const menu = page.getByRole("button", { name: "Toggle navigation menu" });
     await menu.click();
     await expect(menu).toHaveAttribute("aria-expanded", "false");
@@ -142,33 +144,26 @@ test("starts Vue when the browser exposes paint timing but emits no paint entrie
 
 test("shows catalog entries without an external URL without linking to a missing local page", async ({ page }) => {
   const product = {
-    _id: "content:products:catalog-preview.md",
-    _path: "/products/catalog-preview",
-    _file: "products/catalog-preview.md",
-    _source: "content",
-    _type: "markdown",
+    path: "/products/catalog-preview",
     title: "Catalog preview",
     description: "A product with details still being prepared.",
   };
   const invalidDestination = {
     ...product,
-    _id: "content:products:catalog-draft.md",
-    _path: "/products/catalog-draft",
-    _file: "products/catalog-draft.md",
+    path: "/products/catalog-draft",
     title: "Catalog draft",
     externalUrl: "/product/catalog-draft",
   };
   const entries = [product, invalidDestination];
-  await page.route(/\/api\/_content\/(query(?:\/|\?|$)|cache\.)/, async (route) => {
-    if (new URL(route.request().url()).pathname.includes("/cache.")) {
-      const response = await route.fetch();
-      const data = await response.json();
-      await route.fulfill({ response, json: { ...data, contents: [...data.contents, ...entries] } });
-    } else {
-      const response = await route.fetch();
-      const products = await response.json();
-      await route.fulfill({ response, json: Array.isArray(products) ? [...products, ...entries] : products });
-    }
+  // Exercise Content's HTTP fallback so the test can supply catalog fixtures.
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "WebAssembly", { value: undefined });
+  });
+  await page.route("**/products/_payload.json*", (route) => route.fulfill({ status: 404 }));
+  await page.route("**/__nuxt_content/products/query*", async (route) => {
+    const response = await route.fetch();
+    const products = await response.json();
+    await route.fulfill({ response, json: [...products, ...entries] });
   });
   await page.goto("/about");
   await expect(page.locator("html")).toHaveAttribute("data-app-ready", "true");

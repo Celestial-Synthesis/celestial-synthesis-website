@@ -9,7 +9,7 @@ export default defineNitroPlugin((nitro) => {
 
     // The public pages have complete SSR markup. Hydrate once the initial view has painted.
     html.head = html.head.map((fragment) => fragment.replace(
-      /<script type="module" src="([^"]+\/entry\.[^"]+\.js)" crossorigin><\/script>/g,
+      /<script type="module" src="([^"]*\/_nuxt\/(?:entry\.)?[\w-]+\.js)" crossorigin><\/script>/g,
       '<script defer src="/site-bootstrap.js" data-nuxt-entry="$1"></script>',
     ));
   });

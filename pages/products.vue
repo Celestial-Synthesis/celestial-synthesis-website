@@ -27,7 +27,7 @@
 					</div>
 				</div>
 				<div class="cards-grid">
-				<article class="product-card" v-for="product in productsList" :key="product._path">
+				<article class="product-card" v-for="product in productsList" :key="product.path">
 					<component
 						:is="product.externalUrl ? 'a' : 'div'"
 						:href="product.externalUrl"
@@ -70,9 +70,10 @@ function productUrl(value) {
 }
 
 const { data: productsList } = await useAsyncData("products", async () => {
-	const products = await queryContent("/products/")
-		.only(["_path", "title", "description", "externalUrl", "image", "imageWidth", "imageHeight"])
-		.find();
+	const products = await queryCollection("products")
+		.select("path", "title", "description", "externalUrl", "image", "imageWidth", "imageHeight")
+		.order("path", "ASC")
+		.all();
 	return products.map((product) => ({ ...product, externalUrl: productUrl(product.externalUrl) }));
 });
 

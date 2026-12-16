@@ -457,7 +457,7 @@ const heroLeadStyle = computed(() => {
 });
 
 const { data: homeSeo } = await useAsyncData("home-seo", async () => {
-  const homeEntry = await queryContent("/pages/home").findOne();
+  const homeEntry = await queryCollection("home").first();
 
   return homeEntry?.SEOmetaData ?? null;
 });

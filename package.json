@@ -20,10 +20,11 @@
     "audit:seo:crawl": "node scripts/crawl-seo.mjs"
   },
   "devDependencies": {
-    "@nuxt/content": "^2.8.2",
+    "@nuxt/content": "^3.17.0",
     "@playwright/test": "^1.58.2",
     "@types/node": "^18",
-    "nuxt": "^3.7.1",
+    "better-sqlite3": "^12.11.1",
+    "nuxt": "^3.21.11",
     "sass": "^1.62.1",
     "sass-loader": "^13.3.0",
     "webpack": "^5.84.0"
